@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="forest">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neden Açtın?</title>
+    <style>
+        /* 1. KOYU TEMA (Koyu Kömür & Koyu Amber) */
+        html[data-theme="dark"],
+        html[data-theme="retro"] {
+            --bg-base: #0c0d12;
+            --bg-surface: #14151c;
+            --bg-card: #181a24;
+            --bg-card-hover: #222532;
+            --border: #282b3a;
+            --border-light: rgba(255, 255, 255, 0.08);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #c26510;
+            --accent-glow: rgba(194, 101, 16, 0.22);
+            --sub-color: #78350f;
+            --chart-primary: #c26510;
+            --chart-sub: #4b5563;
+            --icon-stroke: #f3f4f6;
+            --input-bg: #101118;
+            --btn-text: #ffffff;
+            --feedback-color: #9ca3af;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --card-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            --border-width: 1px;
+            --border-style: solid;
+            --box-radius: 12px;
+        }
+
+        /* 2. AÇIK TEMA (Krem Beyazı & Zarif Kontrast) */
+        html[data-theme="light"],
+        html[data-theme="doodle"],
+        html[data-theme="forest"] {
+            --bg-base: #fbf9f5;
+            --bg-surface: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f7f5ef;
+            --border: #e4dfd5;
+            --border-light: rgba(0, 0, 0, 0.08);
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --accent: #2d3748;
+            --accent-glow: rgba(45, 55, 72, 0.12);
+            --sub-color: #c26510;
+            --chart-primary: #1f2937;
+            --chart-sub: #c26510;
+            --icon-stroke: #1f2937;
+            --input-bg: #f7f5f0;
+            --btn-text: #ffffff;
+            --feedback-color: #1f2937;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --card-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            --border-width: 1px;
+            --border-style: solid;
+            --box-radius: 12px;
+        }
+
+        /* 3 RENK TEMASI (KIRMIZI, TURUNCU, MAVİ) */
+        :root,
+        html[data-accent="red"] {
+            --accent: #e11d48;
+            --accent-glow: rgba(225, 29, 72, 0.22);
+            --chart-primary: #e11d48;
+            --chart-sub: #fda4af;
+            --sub-color: #be123c;
+        }
+        html[data-theme="light"][data-accent="red"],
+        html[data-theme="light"] {
+            --accent: #e11d48;
+            --accent-glow: rgba(225, 29, 72, 0.15);
+            --chart-primary: #e11d48;
+            --chart-sub: #fb7185;
+            --sub-color: #9f1239;
+        }
+
+        html[data-accent="orange"] {
+            --accent: #ea580c;
+            --accent-glow: rgba(234, 88, 12, 0.22);
+            --chart-primary: #ea580c;
+            --chart-sub: #fdba74;
+            --sub-color: #c2410c;
+        }
+        html[data-theme="light"][data-accent="orange"] {
+            --accent: #ea580c;
+            --accent-glow: rgba(234, 88, 12, 0.15);
+            --chart-primary: #ea580c;
+            --chart-sub: #fb923c;
+            --sub-color: #9a3412;
+        }
+
+        html[data-accent="blue"] {
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.22);
+            --chart-primary: #2563eb;
+            --chart-sub: #93c5fd;
+            --sub-color: #1d4ed8;
+        }
+        html[data-theme="light"][data-accent="blue"] {
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.15);
+            --chart-primary: #2563eb;
+            --chart-sub: #60a5fa;
+            --sub-color: #1e3a8a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--bg-surface);
+            border-bottom: var(--border-width) var(--border-style) var(--border);
+            padding: 0.85rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .brand-logo {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: var(--border-width) var(--border-style) var(--border);
+        }
+
+        .brand-logo svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--btn-text);
+            stroke-width: 2.2;
+            fill: none;
+        }
+
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* AYARLAR AÇILIR MENÜSÜ */
+        .settings-dropdown-wrap {
+            position: relative;
+        }
+
+        .settings-gear-btn {
+            background-color: var(--bg-card);
+            border: var(--border-width) var(--border-style) var(--border);
+            color: var(--text-main);
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .settings-gear-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .settings-gear-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .settings-menu {
+            display: none;
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background-color: var(--bg-surface);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: 12px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+            z-index: 1000;
+            width: 230px;
+            padding: 1rem;
+            flex-direction: column;
+            gap: 1rem;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .settings-menu.show {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .settings-section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .color-boxes-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .color-box-btn {
+            flex: 1;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+
+        .color-box-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .color-box-btn.active {
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .box-dark { background: #14151c; border: 2px solid #c26510 !important; }
+        .box-light { background: #fbf9f5; border: 2px solid #d6cfc2 !important; }
+        .box-accent-red { background: #e11d48; border: 2px solid #be123c !important; }
+        .box-accent-orange { background: #ea580c; border: 2px solid #c2410c !important; }
+        .box-accent-blue { background: #2563eb; border: 2px solid #1d4ed8 !important; }
+
+        .settings-btn-action {
+            background-color: var(--bg-card);
+            border: var(--border-width) var(--border-style) var(--border);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .settings-btn-action:hover {
+            background-color: var(--bg-card-hover);
+        }
+
+        .tabs-nav {
+            display: flex;
+            gap: 0.4rem;
+            background-color: var(--bg-base);
+            padding: 4px;
+            border-radius: 8px;
+            border: var(--border-width) var(--border-style) var(--border);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.5rem 1.1rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            color: var(--text-main);
+            background-color: var(--bg-card);
+            border: var(--border-width) var(--border-style) var(--border);
+        }
+
+        .key-badge {
+            background-color: var(--border-light);
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        .tab-btn.active .key-badge {
+            background-color: var(--accent);
+            color: var(--btn-text);
+        }
+
+        /* MAIN */
+        main {
+            flex: 1;
+            max-width: 940px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.75rem 1.5rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SEKME 1: AMAÇ BELİRLEME */
+        .intent-box {
+            background-color: var(--bg-surface);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: var(--box-radius);
+            padding: 2.75rem 2rem;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .question-title {
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+        }
+
+        .intent-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .intent-input {
+            width: 100%;
+            padding: 1.15rem 1.35rem;
+            font-size: 1.1rem;
+            background-color: var(--input-bg);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: var(--box-radius);
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .intent-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .submit-btn {
+            background: var(--accent);
+            color: var(--btn-text);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.75rem;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+        }
+
+        .submit-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .goal-display-box {
+            display: none;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+            background-color: var(--bg-card);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: var(--box-radius);
+            padding: 1.5rem 1.75rem;
+        }
+
+        .goal-display-box.show {
+            display: block;
+        }
+
+        .goal-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+        }
+
+        .goal-tag-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .goal-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .sub-badge {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 4px;
+            letter-spacing: 0.2px;
+        }
+
+        html[data-theme="doodle"] .sub-badge {
+            background: #f0eee9;
+            color: #57606a;
+            border: 1px solid #2d3142;
+        }
+
+        .goal-lock-icon {
+            width: 14px;
+            height: 14px;
+            stroke: var(--accent);
+            stroke-width: 2.2;
+            fill: none;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .edit-btn {
+            background: var(--sub-color);
+            border: 1px solid var(--accent);
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .edit-btn:hover {
+            filter: brightness(1.2);
+        }
+
+        .goal-current-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .feedback-message {
+            display: none;
+            color: var(--feedback-color, #1f2937);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
+            padding-top: 0.6rem;
+            border-top: 1px dashed var(--border);
+            text-align: left;
+        }
+
+        .feedback-message.show {
+            display: block;
+        }
+
+        .new-session-prompt {
+            display: none;
+            margin-top: 1.25rem;
+            justify-content: center;
+        }
+
+        .new-session-prompt.show {
+            display: flex;
+        }
+
+        .new-session-btn {
+            background: var(--accent-glow);
+            border: 1px solid var(--accent);
+            color: var(--text-main);
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .new-session-btn:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .session-timer-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 1.75rem auto 0 auto;
+        }
+
+        .timer-card {
+            background-color: var(--bg-card);
+            border: var(--border-width) var(--border-style) var(--border);
+            padding: 1.1rem;
+            border-radius: var(--box-radius);
+            text-align: center;
+        }
+
+        .timer-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        .timer-val {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .previous-goals-card {
+            max-width: 600px;
+            margin: 2rem auto 0 auto;
+            text-align: left;
+            border-top: var(--border-width) var(--border-style) var(--border);
+            padding-top: 1.5rem;
+        }
+
+        .prev-header {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .prev-header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-all-prev-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: none;
+            letter-spacing: normal;
+            transition: all 0.15s ease;
+        }
+
+        .view-all-prev-btn:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        /* ÖNCEKİ OTURUMLAR SIRALAMA TOOLBAR'I & SEGMENTED SWITCH */
+        .modal-toolbar-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 1.5rem;
+            background: var(--bg-card);
+            border-bottom: var(--border-width) var(--border-style) var(--border);
+            gap: 1rem;
+        }
+
+        .info-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: var(--border-width) var(--border-style) var(--border);
+        }
+
+        .prev-sort-segmented {
+            display: inline-flex;
+            background: var(--bg-surface);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: 9px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .prev-sort-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .prev-sort-btn .sort-icon {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+        }
+
+        .prev-sort-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .prev-sort-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+
+        /* FOREST TARZI DÖNEM GEZİNTİSİ (< GÜN / HAFTA / AY / YIL >) */
+        .forest-period-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--bg-surface);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: 8px;
+            padding: 3px 8px;
+        }
+
+        .period-nav-arrow {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .period-nav-arrow:hover:not(:disabled) {
+            color: var(--text-main);
+            background: var(--bg-card);
+        }
+
+        .period-nav-arrow:disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+        }
+
+        .period-nav-arrow svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.5;
+        }
+
+        .period-display-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+            min-width: 130px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .prev-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .prev-item {
+            background-color: var(--bg-card);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .prev-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex: 1;
+        }
+
+        .prev-goal-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .prev-sub-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prev-duration {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        /* SEKME 2: FOREST VERİ GÖRSELLEŞTİRME */
+        .chart-card {
+            background-color: var(--bg-surface);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: var(--box-radius);
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .forest-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .forest-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .forest-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .forest-nav {
+            display: flex;
+            background-color: var(--bg-card);
+            border: var(--border-width) var(--border-style) var(--border);
+            padding: 3px;
+            border-radius: 8px;
+            gap: 3px;
+        }
+
+        .forest-nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 5px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .forest-nav-btn.active {
+            background-color: var(--accent);
+            color: var(--btn-text);
+        }
+
+        .forest-legend {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .dot-primary { background-color: var(--chart-primary); }
+        .dot-sub { background-color: var(--chart-sub); }
+
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            position: relative;
+        }
+
+        .chart-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .bar-primary {
+            fill: var(--chart-primary);
+            cursor: pointer;
+        }
+
+        .bar-sub {
+            fill: var(--chart-sub);
+            cursor: pointer;
+        }
+
+        .bar-text {
+            fill: var(--text-muted);
+            font-size: 11px;
+            text-anchor: middle;
+            font-weight: 600;
+        }
+
+        .grid-line {
+            stroke: var(--border-light);
+            stroke-dasharray: 4;
+        }
+
+        .grid-text {
+            fill: var(--text-muted);
+            font-size: 10px;
+            text-anchor: end;
+        }
+
+        /* ALT İKİLİ GRAFİK IZGARASI */
+        .sub-charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .sub-charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sub-chart-card {
+            background-color: var(--bg-surface);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: var(--box-radius);
+            box-shadow: var(--card-shadow);
+            padding: 1.35rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sub-chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sub-chart-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+        }
+
+        .sub-chart-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* DONUT GRAFİĞİ DÜZENİ */
+        .donut-chart-layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            min-height: 160px;
+        }
+
+        .donut-svg-wrap {
+            width: 215px;
+            height: 215px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .donut-total-text {
+            font-size: 19px;
+            font-weight: 900;
+            fill: var(--text-main);
+            text-anchor: middle;
+        }
+
+        .donut-sub-text {
+            font-size: 12px;
+            font-weight: 700;
+            fill: var(--text-muted);
+            text-anchor: middle;
+        }
+
+        .donut-legend-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 165px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .donut-legend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .donut-legend-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .donut-legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            border: 1px solid rgba(0,0,0,0.3);
+            flex-shrink: 0;
+        }
+
+        .donut-legend-name {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .donut-legend-pct {
+            font-weight: 800;
+            color: var(--text-main);
+            font-size: 0.85rem;
+        }
+
+        .donut-legend-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .donut-legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .donut-legend-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .donut-legend-pct {
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        /* 24 SAATLİK VERİMLİLİK ŞERİDİ */
+        .energy-strip-container {
+            width: 100%;
+            height: 150px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .energy-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .energy-bar {
+            cursor: pointer;
+            transition: opacity 0.2s ease, fill 0.2s ease;
+        }
+
+        .energy-bar:hover {
+            opacity: 1 !important;
+            filter: brightness(1.2);
+        }
+
+        .chart-mini-tooltip {
+            position: absolute;
+            display: none;
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: var(--border-width) var(--border-style) var(--border);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            pointer-events: none;
+            z-index: 100;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+            white-space: nowrap;
+        }
+
+        /* SEKME 3: İSTATİSTİKLER */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.15rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--bg-surface);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: var(--box-radius);
+            padding: 1.35rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .stat-icon-box {
+            width: 46px;
+            height: 46px;
+            background: var(--accent-glow);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-icon-box svg {
+            width: 25px;
+            height: 25px;
+            stroke: var(--accent);
+            stroke-width: 2.2;
+            fill: none;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .stat-number {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* KULLANILAN UYGULAMALAR & SWITCH */
+        .apps-table-card {
+            background-color: var(--bg-surface);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: var(--box-radius);
+            padding: 1.75rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .apps-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .apps-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .apps-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .apps-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .apps-controls-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .scope-switch-nav {
+            display: flex;
+            background-color: var(--bg-card);
+            border: var(--border-width) var(--border-style) var(--border);
+            padding: 3px;
+            border-radius: 8px;
+            gap: 3px;
+        }
+
+        .scope-switch-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .scope-switch-btn.active {
+            background-color: var(--accent);
+            color: var(--btn-text);
+        }
+
+        .tag-settings-btn {
+            background: transparent;
+            border: var(--border-width) var(--border-style) transparent;
+            color: var(--text-muted);
+            padding: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .tag-settings-btn:hover {
+            opacity: 1;
+            background: var(--bg-card);
+            border-color: var(--border);
+            color: var(--text-main);
+        }
+
+        .tag-settings-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .legacy-toggle-btn {
+            background: var(--bg-card);
+            border: var(--border-width) var(--border-style) var(--border);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .legacy-toggle-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+
+        .legacy-toggle-btn.hide-games {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .app-row.legacy-game {
+            opacity: 0.45;
+            filter: grayscale(0.85);
+        }
+
+        .app-row.legacy-game:hover {
+            opacity: 0.8;
+            filter: grayscale(0.2);
+        }
+
+        .app-row.legacy-game .app-bar-fill {
+            background: #64748b !important;
+        }
+
+        .legacy-tag {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            background: rgba(148, 163, 184, 0.12);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-left: 3px;
+        }
+
+        .apps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .app-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.15rem;
+            background-color: var(--bg-card);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: 10px;
+        }
+
+        .app-row:hover {
+            background-color: var(--bg-card-hover);
+        }
+
+        .app-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex: 1.2;
+        }
+
+        .app-rank {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            width: 22px;
+        }
+
+        .app-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .notion-pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            border: var(--border-width) var(--border-style) transparent;
+        }
+
+        .pill-game { background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.3); }
+        .pill-browser { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3); }
+        .pill-ai { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
+        .pill-dev { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
+        .pill-design { background: rgba(244, 63, 94, 0.15); color: #fb7185; border-color: rgba(244, 63, 94, 0.3); }
+        .pill-media { background: rgba(236, 72, 153, 0.15); color: #f472b6; border-color: rgba(236, 72, 153, 0.3); }
+        .pill-social { background: rgba(6, 182, 212, 0.15); color: #22d3ee; border-color: rgba(6, 182, 212, 0.3); }
+        .pill-productivity { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3); }
+        .pill-education { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3); }
+        .pill-system { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border-color: rgba(148, 163, 184, 0.25); }
+
+        .app-bar-wrap {
+            flex: 1.4;
+            height: 6px;
+            background-color: var(--border-light);
+            border-radius: 3px;
+            margin: 0 1.25rem;
+            overflow: hidden;
+        }
+
+        .app-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .app-time {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            min-width: 85px;
+            text-align: right;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 2.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* BRAVE & SUB-ITEMS HIERARCHY */
+        .app-tree-card {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sub-toggle-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .sub-toggle-btn:hover {
+            color: var(--text-main);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .app-subitems-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 4px;
+            margin-bottom: 6px;
+            padding-left: 1.5rem;
+            border-left: 2px dashed var(--border);
+            margin-left: 1.25rem;
+        }
+
+        .subitem-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.55rem 1rem;
+            background-color: var(--bg-surface);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: background-color 0.15s ease;
+        }
+
+        .subitem-row:hover {
+            background-color: var(--bg-card);
+        }
+
+        .subitem-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex: 1.2;
+        }
+
+        .subitem-bullet {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .subitem-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: var(--bg-surface);
+            border: var(--border-width) var(--border-style) var(--border);
+            border-radius: var(--box-radius);
+            max-width: 680px;
+            width: 92%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 16px 50px rgba(0,0,0,0.65);
+        }
+
+        .modal-card.modal-wide {
+            max-width: 760px;
+            width: 92%;
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: var(--border-width) var(--border-style) var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .modal-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: normal;
+            margin-top: 3px;
+        }
+
+        .modal-close-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 1.25rem 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .tag-edit-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background-color: var(--bg-card);
+            border-radius: 9px;
+            border: var(--border-width) var(--border-style) var(--border);
+            gap: 0.85rem;
+            transition: border-color 0.15s ease;
+        }
+
+        .tag-edit-row:hover {
+            border-color: var(--accent);
+        }
+
+        .tag-row-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tag-rank {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-weight: 800;
+            width: 24px;
+            flex-shrink: 0;
+        }
+
+        .tag-input-wrap {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+            gap: 3px;
+        }
+
+        .tag-rename-input {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 4px 8px;
+            width: 100%;
+            outline: none;
+            transition: all 0.15s ease;
+        }
+
+        .tag-rename-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+
+        .tag-raw-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            padding-left: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tag-row-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .tag-delete-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            border-radius: 6px;
+            padding: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .tag-delete-btn:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+
+        .tag-delete-btn svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .tag-select {
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            border: var(--border-width) var(--border-style) var(--border);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        #chartTooltip {
+            position: absolute;
+            display: none;
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: var(--border-width) var(--border-style) var(--border);
+            padding: 8px 12px;
+            border-radius: 8px;
+            pointer-events: none;
+            z-index: 100;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+        }
+
+        .tip-tag-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 3px;
+        }
+
+        .tip-sub-duration {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <div class="brand-title">Neden Açtın?</div>
+            </div>
+        </div>
+
+        <nav class="tabs-nav">
+            <button class="tab-btn active" id="tabBtn1">
+                <span class="key-badge">1</span> Amaç Girişi
+            </button>
+            <button class="tab-btn" id="tabBtn2">
+                <span class="key-badge">2</span> Veri Görselleştirme
+            </button>
+            <button class="tab-btn" id="tabBtn3">
+                <span class="key-badge">3</span> İstatistikler
+            </button>
+        </nav>
+
+        <div class="header-right">
+            <!-- AYARLAR & TEMA & VERİ AÇILIR MENÜSÜ -->
+            <div class="settings-dropdown-wrap">
+                <button class="settings-gear-btn" id="settingsGearBtn" title="Ayarlar">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+
+                <div id="settingsMenu" class="settings-menu">
+                    <!-- TEMA BÖLÜMÜ (2 RENK KUTUSU: KOYU & AÇIK KREM) -->
+                    <div>
+                        <div class="settings-section-title">Tema Seçimi</div>
+                        <div class="color-boxes-row">
+                            <button id="boxDark" class="color-box-btn box-dark" title="Koyu Tema"></button>
+                            <button id="boxLight" class="color-box-btn box-light" title="Krem Beyazı Tema"></button>
+                        </div>
+                    </div>
+
+                    <!-- VURGU RENGİ (3 RENK KUTUSU: KIRMIZI, TURUNCU, MAVİ) -->
+                    <div style="border-top: var(--border-width) var(--border-style) var(--border); padding-top: 0.85rem;">
+                        <div class="settings-section-title">Vurgu Rengi</div>
+                        <div class="color-boxes-row">
+                            <button id="accentRed" class="color-box-btn box-accent-red active" title="Kırmızı"></button>
+                            <button id="accentOrange" class="color-box-btn box-accent-orange" title="Turuncu"></button>
+                            <button id="accentBlue" class="color-box-btn box-accent-blue" title="Mavi"></button>
+                        </div>
+                    </div>
+
+                    <!-- VERİ AKTARIMI BÖLÜMÜ -->
+                    <div style="border-top: var(--border-width) var(--border-style) var(--border); padding-top: 0.85rem;">
+                        <div class="settings-section-title">Veri Aktarımı</div>
+                        <div style="display:flex; flex-direction:column; gap:6px;">
+                            <button class="settings-btn-action" id="btnExport">
+                                <span>📥</span>
+                                <span>Yedek İndir (JSON)</span>
+                            </button>
+                            <button class="settings-btn-action" id="btnImport">
+                                <span>📤</span>
+                                <span>Yedek Yükle (Import)</span>
+                            </button>
+                            <input type="file" id="importFileInput" accept=".json" style="display:none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- SEKME 1: AMAÇ GİRİŞİ -->
+        <section id="tab1" class="tab-content active">
+            <div class="intent-box">
+                <h1 class="question-title">Bu sistemi neden açtın?</h1>
+                
+                <form id="intentForm" class="intent-form">
+                    <input type="text" id="goalInput" class="intent-input" placeholder="Oturum amacınızı yazın..." autocomplete="off" autofocus required />
+                    <button type="submit" id="submitBtn" class="submit-btn">Amacımı Onayla</button>
+                </form>
+
+                <div id="goalDisplayBox" class="goal-display-box">
+                    <div class="goal-header-row">
+                        <div class="goal-tag-badge">
+                            <svg class="goal-lock-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <span class="goal-tag">Kilitlenen Oturum Amacınız</span>
+                            <span id="subSessionBadge" class="sub-badge" style="display: none;">2. Oturum</span>
+                        </div>
+                        <div class="goal-actions-row">
+                            <button type="button" class="edit-btn" id="btnEditGoal">Düzenle</button>
+                        </div>
+                    </div>
+                    <div id="goalCurrentText" class="goal-current-text"></div>
+                    <div id="feedbackMessage" class="feedback-message">
+                        ✓ Cevabınız kaydedildi.
+                    </div>
+                </div>
+
+                <div id="newSessionPrompt" class="new-session-prompt">
+                    <button type="button" class="new-session-btn" id="btnPromptNewSession">
+                        <span>+</span>
+                        <span>Bu Amacı Tamamla & Yeni Oturum Başlat</span>
+                    </button>
+                </div>
+
+                <div class="session-timer-wrap">
+                    <div class="timer-card">
+                        <div class="timer-label">Oturum Başlangıcı</div>
+                        <div class="timer-val" id="valStartTime">--:--</div>
+                    </div>
+                    <div class="timer-card">
+                        <div class="timer-label">Bu Oturumdaki Süre</div>
+                        <div class="timer-val" id="valSessionTime">0 sn</div>
+                    </div>
+                </div>
+
+                <div class="previous-goals-card" id="prevGoalsWrap" style="display: none;">
+                    <div class="prev-header">
+                        <div class="prev-header-left">
+                            <span>Önceki Açılışlar</span>
+                            <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: normal;">(Son 5 Kayıt)</span>
+                        </div>
+                        <button type="button" class="view-all-prev-btn" id="btnViewAllPrev">Hepsini Gör</button>
+                    </div>
+                    <div class="prev-list" id="prevGoalsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKME 2: FOREST VERİ GÖRSELLEŞTİRME -->
+        <section id="tab2" class="tab-content">
+            <div class="chart-card">
+                <div class="forest-header">
+                    <div class="forest-title-wrap">
+                        <div class="forest-title">Ekran Süreleri</div>
+                        <div style="display: none;" id="forestRangeSummary">Toplam: 0 Saat</div>
+                    </div>
+
+                    <!-- FOREST TARZI DÖNEM GEZİNTİSİ (< DÖNEM >) -->
+                    <div class="forest-period-nav">
+                        <button type="button" class="period-nav-arrow" id="btnPrevPeriod" title="Önceki Dönem">
+                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <span class="period-display-label" id="periodDisplayLabel">Bugün</span>
+                        <button type="button" class="period-nav-arrow" id="btnNextPeriod" title="Sonraki Dönem" disabled>
+                            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+
+                    <div class="forest-nav">
+                        <button class="forest-nav-btn active" data-mode="daily">Günlük</button>
+                        <button class="forest-nav-btn" data-mode="weekly">Haftalık</button>
+                        <button class="forest-nav-btn" data-mode="monthly">Aylık</button>
+                        <button class="forest-nav-btn" data-mode="yearly">Yıllık</button>
+                    </div>
+                </div>
+
+                <div class="forest-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot dot-primary"></span>
+                        <span>İlk Oturumlar</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot dot-sub"></span>
+                        <span>Sonraki Oturumlar</span>
+                    </div>
+                </div>
+
+                <div class="chart-container" id="chartWrap">
+                    <div id="chartTooltip">
+                        <div class="tip-tag-title" id="tipTag"></div>
+                        <div class="tip-sub-duration" id="tipDur"></div>
+                    </div>
+                    <svg class="chart-svg" id="forestSvg"></svg>
+                </div>
+            </div>
+
+            <!-- ALT İKİLİ GRAFİK: KATEGORİ DAĞILIMI (DONUT) & 24 SAATLİK ŞERİT -->
+            <div class="sub-charts-grid">
+                <!-- SOL GRAFİK: KATEGORİ DAĞILIMI DONUT -->
+                <div class="sub-chart-card">
+                    <div class="sub-chart-header">
+                        <div class="sub-chart-title-wrap">
+                            <div class="sub-chart-title">Kategori Dağılımı</div>
+                            <div class="sub-chart-subtitle">Odak Dağılımı & Zaman Pastası</div>
+                        </div>
+                    </div>
+                    <div class="donut-chart-layout" id="donutWrap">
+                        <div class="donut-svg-wrap">
+                            <svg class="donut-svg" id="donutSvg" viewBox="0 0 200 200"></svg>
+                        </div>
+                        <div class="donut-legend-wrap" id="donutLegend"></div>
+                    </div>
+                </div>
+
+                <!-- SAĞ GRAFİK: 24 SAATLİK BİYOLOJİK VERİMLİLİK ŞERİDİ -->
+                <div class="sub-chart-card">
+                    <div class="sub-chart-header">
+                        <div class="sub-chart-title-wrap">
+                            <div class="sub-chart-title">24 Saatlik Verimlilik Şeridi</div>
+                            <div class="sub-chart-subtitle" id="peakEnergySubtitle">Yoğun Çalışılan Saat Aralıkları</div>
+                        </div>
+                    </div>
+                    <div class="energy-strip-container" id="energyWrap">
+                        <div id="energyTooltip" class="chart-mini-tooltip"></div>
+                        <svg class="energy-svg" id="energySvg" viewBox="0 0 360 140"></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKME 3: İSTATİSTİKLER -->
+        <section id="tab3" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </div>
+                    <div class="stat-label">Toplam Oturum</div>
+                    <div class="stat-number" id="statTotalSessions">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-box">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <div class="stat-label">Toplam Ekran Süresi</div>
+                    <div class="stat-number" id="statTotalHours">0 sa</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-box">
+                        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <div class="stat-label">Ortalama Oturum</div>
+                    <div class="stat-number" id="statAvgSession">0 dk</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-box">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    </div>
+                    <div class="stat-label">En Uzun Oturum</div>
+                    <div class="stat-number" id="statLongestSession">0 sa</div>
+                </div>
+            </div>
+
+            <!-- KULLANILAN UYGULAMALAR & SWITCH -->
+            <div class="apps-table-card">
+                <div class="apps-header-row">
+                    <div class="apps-title-wrap">
+                        <div class="apps-title">Kullanılan Uygulamalar / Siteler</div>
+                        <div class="apps-subtitle" id="appsScopeSubtitle">Bu oturumda en çok kullanılan 10 uygulama</div>
+                    </div>
+
+                    <div class="apps-controls-right">
+                        <!-- SWITCH BUTONU (BU OTURUM vs TÜM OTURUMLAR) -->
+                        <div class="scope-switch-nav">
+                            <button id="scopeBtnCurrent" class="scope-switch-btn active">Bu Oturum</button>
+                            <button id="scopeBtnAll" class="scope-switch-btn">Tüm Oturumlar</button>
+                        </div>
+
+                        <button type="button" id="btnToggleLegacy" class="legacy-toggle-btn" title="Silinen Masaüstü Oyunlarını Gizle/Göster">🗑️ Silinenleri Gizle</button>
+
+                        <button class="tag-settings-btn" id="btnOpenModal" title="Etiketleri Özelleştir">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="apps-list" id="appsList">
+                    <div class="empty-state">Şu anlık sonuç görünmüyor</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ETİKET ÖZELLEŞTİRME MODAL'I -->
+    <div id="labelModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">Etiketleri Özelleştir (En Çok Kullanılan 20)</div>
+                <button class="modal-close-btn" id="btnCloseModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalAppsList"></div>
+        </div>
+    </div>
+
+    <!-- TÜM GEÇMİŞ OTURUMLAR MODAL'I -->
+    <div id="allPrevGoalsModal" class="modal-overlay">
+        <div class="modal-card modal-wide">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title">Önceki Tüm Oturumlar</div>
+                    <div class="modal-subtitle" id="prevGoalsSubtitle">Geçmiş oturum hedefleri ve geçirilen süreler</div>
+                </div>
+                <button class="modal-close-btn" id="btnCloseAllPrevModal">&times;</button>
+            </div>
+            <div class="modal-toolbar-bar">
+                <div class="modal-toolbar-info">
+                    <span class="info-badge" id="prevGoalsBadge">36 Kayıt</span>
+                </div>
+                <div class="prev-sort-segmented">
+                    <button type="button" class="prev-sort-btn active" data-sort="newest">
+                        <svg class="sort-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span>En Yeni</span>
+                    </button>
+                    <button type="button" class="prev-sort-btn" data-sort="oldest">
+                        <svg class="sort-icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                        <span>En Eski</span>
+                    </button>
+                    <button type="button" class="prev-sort-btn" data-sort="duration">
+                        <svg class="sort-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        <span>En Uzun</span>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body" id="allPrevGoalsModalList"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

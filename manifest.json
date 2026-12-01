@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Neden Açtın? // Intent & Screen Time Shield",
+  "version": "1.0",
+  "description": "Bilinçli kullanım ve dijital farkındalık için oturum amaç ve ekran süresi yöneticisi.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "idle",
+    "alarms",
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Neden Açtın?"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

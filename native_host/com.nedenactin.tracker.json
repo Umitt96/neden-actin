@@ -1,0 +1,9 @@
+{
+  "name": "com.nedenactin.tracker",
+  "description": "Neden Actin Native Window Tracker Host",
+  "path": "C:\\Gerekli\\NedenActin_ChromeExtension\\native_host\\tracker_host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://elcedoecliinfpjeialpdfgpfdafbcce/"
+  ]
+}

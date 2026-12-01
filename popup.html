@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="forest">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neden Açtın? Paneli</title>
+    <style>
+        /* 1. KOYU TEMA */
+        html[data-theme="dark"],
+        html[data-theme="retro"] {
+            --bg-base: #0c0d12;
+            --bg-surface: #14151c;
+            --bg-card: #181a24;
+            --border: #282b3a;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #c26510;
+            --sub-color: #78350f;
+            --btn-text: #ffffff;
+        }
+
+        /* 2. AÇIK KREM TEMA */
+        html[data-theme="light"],
+        html[data-theme="doodle"],
+        html[data-theme="forest"] {
+            --bg-base: #fbf9f5;
+            --bg-surface: #ffffff;
+            --bg-card: #ffffff;
+            --border: #e4dfd5;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --accent: #2d3748;
+            --sub-color: #c26510;
+            --btn-text: #ffffff;
+        }
+
+        /* 3 RENK TEMASI */
+        :root,
+        html[data-accent="red"] {
+            --accent: #e11d48;
+            --sub-color: #be123c;
+        }
+        html[data-accent="orange"] {
+            --accent: #ea580c;
+            --sub-color: #c2410c;
+        }
+        html[data-accent="blue"] {
+            --accent: #2563eb;
+            --sub-color: #1d4ed8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            width: 380px;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .popup-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+
+        .brand-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .open-dashboard-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .open-dashboard-btn:hover {
+            color: var(--text-main);
+            background: var(--bg-card);
+        }
+
+        .goal-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .goal-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .goal-text {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+
+        .popup-timer-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .timer-val {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .popup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .popup-input {
+            width: 100%;
+            padding: 0.75rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .popup-submit-btn {
+            background: var(--accent);
+            color: var(--btn-text);
+            border: none;
+            padding: 0.65rem;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .popup-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-sub-session {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            color: var(--text-main);
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        html[data-theme="dark"] .btn-sub-session,
+        html[data-theme="retro"] .btn-sub-session {
+            background: rgba(194, 101, 16, 0.15);
+            border: 1px solid #c26510;
+            color: #fed7aa;
+        }
+        html[data-theme="dark"] .btn-sub-session:hover,
+        html[data-theme="retro"] .btn-sub-session:hover {
+            background: #c26510;
+            color: #ffffff;
+        }
+
+        html[data-theme="light"] .btn-sub-session,
+        html[data-theme="doodle"] .btn-sub-session,
+        html[data-theme="forest"] .btn-sub-session {
+            background: #2d3748;
+            border: 1px solid #2d3748;
+            color: #ffffff;
+        }
+        html[data-theme="light"] .btn-sub-session:hover,
+        html[data-theme="doodle"] .btn-sub-session:hover,
+        html[data-theme="forest"] .btn-sub-session:hover {
+            background: #1a202c;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="popup-header">
+        <div class="brand-title">⚡ Neden Açtın?</div>
+        <button id="btnOpenDashboard" class="open-dashboard-btn">Tam Ekran Aç ↗</button>
+    </div>
+
+    <!-- HEDEF BELİRLENMEMİŞSE FORM -->
+    <div id="popupFormBox" class="goal-box" style="display:none;">
+        <div class="goal-label">Bu sistemi neden açtın?</div>
+        <form id="popupForm" class="popup-form">
+            <input type="text" id="popupGoalInput" class="popup-input" placeholder="Oturum amacınızı yazın..." required />
+            <button type="submit" class="popup-submit-btn">Amacımı Onayla</button>
+        </form>
+    </div>
+
+    <!-- HEDEF BELİRLENMİŞSE GÖSTERGE -->
+    <div id="popupLockedBox" class="goal-box" style="display:none;">
+        <div class="goal-label">Aktif Oturum Hedefi</div>
+        <div id="popupGoalText" class="goal-text"></div>
+        
+        <div class="popup-timer-wrap">
+            <span style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">BU OTURUMDAKİ SÜRE</span>
+            <span id="popupTimerVal" class="timer-val">0 sn</span>
+        </div>
+
+        <div class="popup-actions">
+            <button id="btnNewSession" class="btn-sub-session">+ Yeni Oturum Başlat</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
